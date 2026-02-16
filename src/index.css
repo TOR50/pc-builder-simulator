@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   PC Builder Simulator - Global Styles
+   ======================================== */
+
+/* CSS Custom Properties */
+:root {
+  --color-primary: #00f0ff;
+  --color-secondary: #ff00e5;
+  --color-accent: #7c3aed;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-bg-dark: #0a0a0f;
+  --color-bg-card: #12121a;
+  --color-bg-card-hover: #1a1a28;
+  --color-border: #2a2a3a;
+  --color-text: #e2e8f0;
+  --color-text-dim: #94a3b8;
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-dark);
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+
+/* Glow Text Utility */
+.glow-text {
+  text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary), 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+/* RGB Border Animation */
+@keyframes rgb-border {
+  0% {
+    border-color: #ff0000;
+  }
+
+  16% {
+    border-color: #ff8800;
+  }
+
+  33% {
+    border-color: #ffff00;
+  }
+
+  50% {
+    border-color: #00ff00;
+  }
+
+  66% {
+    border-color: #0088ff;
+  }
+
+  83% {
+    border-color: #8800ff;
+  }
+
+  100% {
+    border-color: #ff0000;
+  }
+}
+
+.rgb-border {
+  animation: rgb-border 4s linear infinite;
+}
+
+/* RGB Glow Animation */
+@keyframes rgb-glow {
+  0% {
+    box-shadow: 0 0 15px #ff0000, inset 0 0 15px rgba(255, 0, 0, 0.1);
+  }
+
+  16% {
+    box-shadow: 0 0 15px #ff8800, inset 0 0 15px rgba(255, 136, 0, 0.1);
+  }
+
+  33% {
+    box-shadow: 0 0 15px #ffff00, inset 0 0 15px rgba(255, 255, 0, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 15px #00ff00, inset 0 0 15px rgba(0, 255, 0, 0.1);
+  }
+
+  66% {
+    box-shadow: 0 0 15px #0088ff, inset 0 0 15px rgba(0, 136, 255, 0.1);
+  }
+
+  83% {
+    box-shadow: 0 0 15px #8800ff, inset 0 0 15px rgba(136, 0, 255, 0.1);
+  }
+
+  100% {
+    box-shadow: 0 0 15px #ff0000, inset 0 0 15px rgba(255, 0, 0, 0.1);
+  }
+}
+
+.rgb-glow {
+  animation: rgb-glow 4s linear infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scan Line Overlay */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Card Hover Lift */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.15);
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Neon button */
+.neon-btn {
+  position: relative;
+  padding: 12px 32px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.neon-btn:hover {
+  color: var(--color-bg-dark);
+  box-shadow: 0 0 20px var(--color-primary), 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+.neon-btn:hover::before {
+  opacity: 1;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(18, 18, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
